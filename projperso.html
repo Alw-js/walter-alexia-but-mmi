@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Projets Personnels</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="projperso-style.css" />
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+
+    <!-- Icônes -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top custom-nav">
+        <div class="container align-items-center justify-content-between">
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img id="logo-img" src="IMAGES/LOGOS/logo-2.webp" alt="Logo WA">
+            </a>
+
+            <!-- Burger à droite -->
+            <button class="navbar-toggler ms-auto d-lg-none offcanvas-toggle" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Ouvrir le menu">
+                <span class="burger"><span></span><span></span><span></span></span>
+            </button>
+
+            <!-- Menu desktop (inchangé) -->
+            <div class="nav-desktop ms-auto d-none d-lg-flex">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <span class="link-text"><strong>Accueil</strong></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#alexia">
+                            <span class="link-text"><strong>À propos</strong></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#competences">
+                            <span class="link-text"><strong>Compétences</strong></span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown position-relative">
+                        <a href="#" class="nav-link">
+                            <strong>Projets</strong> <i class="fas fa-chevron-down ms-1"></i>
+                        </a>
+                        <ul class="dropdown-list">
+                            <li><a href="mesprojets.html">Mes Projets</a></li>
+                            <li><a href="alternance.html">Alternance</a></li>
+                            <li><a href="projperso.html">Projets Personnels</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="formulaire.html" target="_blank">
+                            <span class="link-text"><strong>Contact</strong></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MENU MOBILE : Offcanvas (tiroir léger, sans overlay plein écran) -->
+    <div class="offcanvas offcanvas-end custom-offcanvas" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel"
+        data-bs-backdrop="false" data-bs-scroll="true">
+        <div class="offcanvas-header">
+            <img src="IMAGES/LOGOS/logo-1.webp" alt="Logo WA" class="offcanvas-logo">
+            <button type="button" class="btn-close btn-close-white offcanvas-close" data-bs-dismiss="offcanvas"
+                aria-label="Fermer"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <ul class="mobile-menu list-unstyled m-0 p-0">
+                <li><a href="index.html" class="mobile-link" data-bs-dismiss="offcanvas">Accueil</a></li>
+                <li><a href="index.html#alexia" class="mobile-link" data-bs-dismiss="offcanvas">À propos</a></li>
+                <li><a href="index.html#competences" class="mobile-link" data-bs-dismiss="offcanvas">Compétences</a>
+                </li>
+                <li class="mt-2">
+                    <button class="mobile-sub w-100" data-bs-toggle="collapse" data-bs-target="#subProjets"
+                        aria-expanded="false" aria-controls="subProjets">
+                        Projets <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="collapse" id="subProjets">
+                        <ul class="list-unstyled ps-3 mt-2">
+                            <li><a href="mesprojets.html" class="mobile-link" data-bs-dismiss="offcanvas">Mes
+                                    Projets</a></li>
+                            <li><a href="alternance.html" class="mobile-link" data-bs-dismiss="offcanvas">Alternance</a>
+                            </li>
+                            <li><a href="projperso.html" class="mobile-link" data-bs-dismiss="offcanvas">Projets
+                                    Personnels</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="formulaire.html" class="mobile-link" target="_blank"
+                        data-bs-dismiss="offcanvas">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Scripts NAV -->
+    <script>
+        // Effet de scroll (logo + classe .scrolled)
+        function updateNavbar() {
+            const navbar = document.querySelector('.custom-nav');
+            const logo = document.getElementById('logo-img');
+            if (window.scrollY > 70) {
+                navbar.classList.add('scrolled');
+                logo.src = 'IMAGES/LOGOS/logo-2.webp'; // logo noir
+            } else {
+                navbar.classList.remove('scrolled');
+                logo.src = 'IMAGES/LOGOS/logo-1.webp'; // logo blanc
+            }
+        }
+        window.addEventListener('scroll', updateNavbar);
+        window.addEventListener('load', updateNavbar);
+
+        // Fermer l'offcanvas au clic sur un lien (au cas où)
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('.mobile-link');
+            if (!a) return;
+            const off = document.getElementById('mobileNav');
+            if (!off) return;
+            const inst = bootstrap.Offcanvas.getInstance(off) || new bootstrap.Offcanvas(off);
+            inst.hide();
+        });
+
+        // Mise à jour du chevron "Projets"
+        const subBtn = document.querySelector('.mobile-sub');
+        const sub = document.getElementById('subProjets');
+        if (subBtn && sub) {
+            sub.addEventListener('shown.bs.collapse', () => subBtn.setAttribute('aria-expanded', 'true'));
+            sub.addEventListener('hidden.bs.collapse', () => subBtn.setAttribute('aria-expanded', 'false'));
+        }
+    </script>
+
+    <!-- Bannière -->
+    <section class="pp-banner">
+        <div class="pp-banner-content">
+            <h1>Projets Personnels</h1>
+            <p>Des visuels conçus pour perfectionner mes compétences et affirmer ma créativité.</p>
+        </div>
+    </section>
+
+    <!-- Titre -->
+    <h1 class="pp-section-title">Mes réalisations</h1>
+
+    <!-- Liste des projets -->
+    <div class="pp-projets-galerie">
+
+        <!--Affiche MUSTANG -->
+        <div class="pp-projet">
+            <div class="pp-projet-image">
+                <img src="IMAGES/VISUEL/cover_mustang.webp" alt="Mustang">
+            </div>
+            <div class="pp-projet-contenu">
+                <div class="pp-contenu-box">
+                    <h3>Ford-Mustang :</h3>
+                    <h4>Affiche</h4>
+                    <p>J’ai réalisé une affiche mettant en valeur la Ford Mustang, en m’inspirant de différents visuels.
+                        Mon objectif était de retranscrire l’esthétique emblématique de ce modèle à travers une
+                        composition graphique moderne.</p>
+                    <p><strong>Outil : Photoshop</strong></p>
+                    <button class="pp-btn-lightbox" data-type="image"
+                        data-src="IMAGES/VISUEL/MUSTANG_AFFICHE_VF4.webp">Voir la réalisation</button>
+                </div>
+            </div>
+        </div>
+
+        <!--Post Glace-->
+        <div class="pp-projet reverse">
+            <div class="pp-projet-image">
+                <img src="IMAGES/VISUEL/cover_glace.webp" alt="Post Glace">
+            </div>
+            <div class="pp-projet-contenu">
+                <div class="pp-contenu-box">
+                    <h3>Vanille & Chocolat :</h3>
+                    <h4>Post Instagram</h4>
+                    <p>JJ’ai créé un post Instagram pour promouvoir une glace à la vanille et au chocolat. Mon objectif
+                        était de concevoir un visuel gourmand et attractif, capable de capter l’attention des
+                        utilisateurs tout en valorisant le produit de manière simple et efficace.</p>
+                    <p><strong>Outil : Photoshop</strong></p>
+                    <button class="pp-btn-lightbox" data-type="image" data-src="IMAGES/VISUEL/POST_GLACE.webp">Voir la
+                        réalisation</button>
+                </div>
+            </div>
+        </div>
+
+        <!--Blackpink-->
+        <div class="pp-projet">
+            <div class="pp-projet-image">
+                <img src="IMAGES/VISUEL/cover_blackpink.webp" alt="Blackpink">
+            </div>
+            <div class="pp-projet-contenu">
+                <div class="pp-contenu-box">
+                    <h3>Blackpink :</h3>
+                    <h4>Album</h4>
+                    <p>J’ai réalisé une pochette d’album pour le groupe de K-pop Blackpink, à l’occasion de leurs 1,1
+                        billion de vues pour la musique How You Like That. Mon objectif était de concevoir une
+                        composition moderne, reflétant l’identité du groupe et l’ampleur de cet accomplissement.</p>
+                    <p><strong>Outil : Photoshop</strong></p>
+                    <button class="pp-btn-lightbox" data-type="image" data-src="IMAGES/VISUEL/ALBUM_BLACKPINK.webp">Voir
+                        la réalisation</button>
+                </div>
+            </div>
+        </div>
+
+        <!--Flyer trs-->
+        <div class="pp-projet reverse">
+            <div class="pp-projet-image">
+                <img src="IMAGES/VISUEL/cover_trs_flyer.webp" alt="Ravine Chaude">
+            </div>
+            <div class="pp-projet-contenu">
+                <div class="pp-contenu-box">
+                    <h3>Stage de tir :</h3>
+                    <h4>Flyer</h4>
+                    <p>Le président de l’association Tap Rack Shooting m’a demandé de réaliser un flyer pour promouvoir
+                        un événement. Mon objectif était de mettre en avant les informations essentielles tout en créant
+                        un visuel clair et attractif, afin de capter l’attention et de susciter l’intérêt des
+                        participants.</p>
+                    <p><strong>Outil : Photoshop</strong></p>
+                    <button class="pp-btn-lightbox" data-type="image" data-src="IMAGES/VISUEL/trs_as_police.webp">Voir la
+                        réalisation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="pp-lightbox" class="pp-lightbox" onclick="ppCloseLightbox()">
+        <span class="pp-close">&times;</span>
+        <div id="pp-lightbox-content"></div>
+    </div>
+
+    <!--Lightbox-->
+    <script>
+        // Lightbox
+        const ppButtons = document.querySelectorAll(".pp-btn-lightbox");
+        ppButtons.forEach(button => {
+            button.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const type = button.dataset.type;
+                const src = button.dataset.src;
+
+                let content = "";
+                if (type === "image") {
+                    content = `<img src="${src}" alt="Visuel plein écran">`;
+                } else if (type === "video") {
+                    content = `<video src="${src}" controls autoplay></video>`;
+                } else if (type === "pdf") {
+                    content = `<iframe src="${src}" style="width:90vw; height:90vh; border:none;"></iframe>`;
+                } else {
+                    content = `<p>Format non pris en charge.</p>`;
+                }
+
+                document.getElementById("pp-lightbox-content").innerHTML = content;
+                document.getElementById("pp-lightbox").style.display = "flex";
+            });
+        });
+
+        function ppCloseLightbox() {
+            document.getElementById("pp-lightbox").style.display = "none";
+            document.getElementById("pp-lightbox-content").innerHTML = "";
+        }
+    </script>
+
+    <!--Pied de page-->
+    <footer class="site-footer">
+        <div class="footer-content container d-flex justify-between align-center">
+
+            <!-- Logo + Réseaux -->
+            <div class="footer-brand">
+                <img src="IMAGES/LOGOS/logo-1.webp" alt="Logo WA" class="footer-logo">
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/walter-alexia-243b412a7/" target="_blank"><i
+                            class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/walter_asj/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <div class="footer-menu">
+                <h5>MENU</h5>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#alexia">À propos</a></li>
+                    <li><a href="index.html#competences">Compétences</a></li>
+                    <li><a href="mesprojets.html">Projets</a></li>
+                    <li><a href="formulaire.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Légale -->
+            <div class="footer-legal">
+                <h5>LÉGALE</h5>
+                <ul>
+                    <li><a href="legale.html">Mentions légales</a></li>
+                    <li><a href="legale.html">Politique de confidentialité</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bas de page -->
+        <div class="footer-bottom">
+            <a href="#" class="back-to-top"><i class="fas fa-chevron-up"></i></a>
+            <p>Copyright © 2025 walter-alexia-butmmi.com. <a href="legale.html">Tous droits réservés.</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

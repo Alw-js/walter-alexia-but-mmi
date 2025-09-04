@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <!--Titre du site-->
+    <title>Alternance</title>
+
+    <!--Liens des fichiers-->
+    <link rel="stylesheet" href="alter-style.css">
+    <!-- Swiper CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!--Liens Bootsrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+
+    <!--Pour les icônes-->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+</head>
+
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top custom-nav">
+        <div class="container align-items-center justify-content-between">
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img id="logo-img" src="IMAGES/LOGOS/logo-2.png" alt="Logo WA">
+            </a>
+
+            <!-- Burger à droite -->
+            <button class="navbar-toggler ms-auto d-lg-none offcanvas-toggle" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Ouvrir le menu">
+                <span class="burger"><span></span><span></span><span></span></span>
+            </button>
+
+            <!-- Menu desktop (inchangé) -->
+            <div class="nav-desktop ms-auto d-none d-lg-flex">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <span class="link-text"><strong>Accueil</strong></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#alexia">
+                            <span class="link-text"><strong>À propos</strong></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#competences">
+                            <span class="link-text"><strong>Compétences</strong></span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown position-relative">
+                        <a href="#" class="nav-link">
+                            <strong>Projets</strong> <i class="fas fa-chevron-down ms-1"></i>
+                        </a>
+                        <ul class="dropdown-list">
+                            <li><a href="mesprojets.html">Mes Projets</a></li>
+                            <li><a href="alternance.html">Alternance</a></li>
+                            <li><a href="projperso.html">Projets Personnels</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="formulaire.html" target="_blank">
+                            <span class="link-text"><strong>Contact</strong></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MENU MOBILE : Offcanvas (tiroir léger, sans overlay plein écran) -->
+    <div class="offcanvas offcanvas-end custom-offcanvas" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel"
+        data-bs-backdrop="false" data-bs-scroll="true">
+        <div class="offcanvas-header">
+            <img src="IMAGES/LOGOS/logo-1.webp" alt="Logo WA" class="offcanvas-logo">
+            <button type="button" class="btn-close btn-close-white offcanvas-close" data-bs-dismiss="offcanvas"
+                aria-label="Fermer"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <ul class="mobile-menu list-unstyled m-0 p-0">
+                <li><a href="index.html" class="mobile-link" data-bs-dismiss="offcanvas">Accueil</a></li>
+                <li><a href="index.html#alexia" class="mobile-link" data-bs-dismiss="offcanvas">À propos</a></li>
+                <li><a href="index.html#competences" class="mobile-link" data-bs-dismiss="offcanvas">Compétences</a>
+                </li>
+                <li class="mt-2">
+                    <button class="mobile-sub w-100" data-bs-toggle="collapse" data-bs-target="#subProjets"
+                        aria-expanded="false" aria-controls="subProjets">
+                        Projets <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="collapse" id="subProjets">
+                        <ul class="list-unstyled ps-3 mt-2">
+                            <li><a href="mesprojets.html" class="mobile-link" data-bs-dismiss="offcanvas">Mes
+                                    Projets</a></li>
+                            <li><a href="alternance.html" class="mobile-link" data-bs-dismiss="offcanvas">Alternance</a>
+                            </li>
+                            <li><a href="projperso.html" class="mobile-link" data-bs-dismiss="offcanvas">Projets
+                                    Personnels</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="formulaire.html" class="mobile-link" target="_blank"
+                        data-bs-dismiss="offcanvas">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Scripts NAV -->
+    <script>
+        // Effet de scroll (logo + classe .scrolled)
+        function updateNavbar() {
+            const navbar = document.querySelector('.custom-nav');
+            const logo = document.getElementById('logo-img');
+            if (window.scrollY > 70) {
+                navbar.classList.add('scrolled');
+                logo.src = 'IMAGES/LOGOS/logo-2.webp'; // logo noir
+            } else {
+                navbar.classList.remove('scrolled');
+                logo.src = 'IMAGES/LOGOS/logo-1.webp'; // logo blanc
+            }
+        }
+        window.addEventListener('scroll', updateNavbar);
+        window.addEventListener('load', updateNavbar);
+
+        // Fermer l'offcanvas au clic sur un lien (au cas où)
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('.mobile-link');
+            if (!a) return;
+            const off = document.getElementById('mobileNav');
+            if (!off) return;
+            const inst = bootstrap.Offcanvas.getInstance(off) || new bootstrap.Offcanvas(off);
+            inst.hide();
+        });
+
+        // Mise à jour du chevron "Projets"
+        const subBtn = document.querySelector('.mobile-sub');
+        const sub = document.getElementById('subProjets');
+        if (subBtn && sub) {
+            sub.addEventListener('shown.bs.collapse', () => subBtn.setAttribute('aria-expanded', 'true'));
+            sub.addEventListener('hidden.bs.collapse', () => subBtn.setAttribute('aria-expanded', 'false'));
+        }
+    </script>
+
+    <!--Bannière-->
+    <section class="banner">
+        <div class="banner-content">
+            <h1>Alternance</h1>
+            <p>Une immersion au cœur du milieu professionnel pour enrichir et élargir mes connaissances.</p>
+        </div>
+    </section>
+
+    <!--Corps de la page-->
+    <!-- Présentation entreprise -->
+    <section class="entreprise-section">
+        <div class="entreprise-container">
+            <div class="entreprise-texte">
+                <h2>Société de sécurité informatique & infographie & création de site web</h2>
+                <p>
+                    4A2E est une société basée en Guadeloupe, spécialisée en sécurité informatique, infographie et
+                    création de sites web. Depuis 2018, nous accompagnons les professionnels et les collectivités dans
+                    leur transition numérique, en proposant des solutions sur mesure, fiables et créatives. Notre équipe
+                    met en œuvre son expertise, son écoute et sa créativité pour répondre avec précision à vos besoins
+                    digitaux.
+                </p>
+            </div>
+            <div class="entreprise-image">
+                <img src="IMAGES/LOGOS/4a2e.webp" alt="Photo des locaux de l'entreprise">
+            </div>
+        </div>
+    </section>
+
+    <!-- Mon rôle et mes missions -->
+    <section class="section-contexte">
+        <div class="container">
+            <h2 class="titre-section">Mon rôle et mes missions</h2>
+            <p class="texte-contexte">
+                Au sein de l’entreprise, j’occupe un rôle polyvalent regroupant les fonctions d’informaticienne, de
+                web-designer et d’infographiste. Mes missions incluent la maintenance informatique, la relation client,
+                la conception web et graphique, ainsi que la formation de personnes à de nouveaux outils.
+            </p>
+        </div>
+    </section>
+
+    <!-- Onglets Alternance -->
+    <div class="tabs-container">
+        <button class="tab-button active" data-category="web">
+            <i class="fas fa-globe"></i>SITE WEB
+        </button>
+        <button class="tab-button" data-category="communication">
+            <i class="fas fa-drafting-compass"></i> LOGO
+        </button>
+    </div>
+
+    <!--Site Web-->
+    <div class="tab-content active" id="web">
+        <h2 class="text-center"><strong>Visibilité sur Internet</strong></h2>
+        <hr class="mb-5">
+        <div class="projets-alternance">
+
+            <div class="projet">
+                <div class="projet-image">
+                    <img src="IMAGES/LOGOS/cover_4a2e.webp" alt="Site vitrine">
+                </div>
+                <div class="projet-contenu">
+                    <div class="contenu-box">
+                        <h3>4A2E :</h3>
+                        <h4>Site vitrine</h4>
+                        <p>Afin de mettre en valeur les services de la société et d’accroître sa visibilité, j’ai conçu
+                            le site 4A2E pour présenter l’ensemble des prestations. Cette plateforme moderne, claire et
+                            attractive permet à 4A2E de se démarquer et d’offrir une expérience utilisateur
+                            professionnelle.<br>
+                            <strong>Outil : Wordpress</strong>
+                        </p>
+                        <button class="btn-lightbox" onclick="window.open('https://4a2e.com/', '_blank')">
+                            Voir la réalisation
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+            <div class="projet reverse">
+                <div class="projet-image">
+                    <img src="IMAGES/LOGOS/logo-trs.webp" alt="Flyer communication">
+                </div>
+                <div class="projet-contenu">
+                    <div class="contenu-box">
+                        <h3>Tap Rack Shooting :</h3>
+                        <h4>Site vitrine et de réservation</h4>
+                        <p>J’ai créé un site de réservation et d’informations afin de faciliter l’organisation des
+                            activités. Le site Tap Rack Shooting permet aux adhérents et aux visiteurs d’accéder
+                            facilement à toutes les informations nécessaires. Mon objectif était de concevoir un outil
+                            simple, fluide et sécurisé, qui optimise la gestion des réservations et renforce la
+                            communication avec les membres.<br>
+                            <strong>Outil : Wordpress & Calendly</strong>
+                        </p>
+                        <button class="btn-lightbox" onclick="window.open('https://taprackshooting.fr/', '_blank')">
+                            Voir la réalisation
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!--Logo-->
+    <div class="tab-content" id="communication">
+        <h2 class="text-center"><strong>Identité visuelle</strong></h2>
+        <hr class="mb-5">
+        <div class="projets-alternance">
+            <!--Logo 4a2e / Disposition à gauche-->
+            <div class="projet">
+                <div class="projet-image">
+                    <img src="IMAGES/LOGOS/cover_4a2e.webp" alt="Flyer communication">
+                </div>
+                <div class="projet-contenu">
+                    <div class="contenu-box">
+                        <h3>4A2E :</h3>
+                        <h4>Société Informatique</h4>
+                        <p>Afin de renforcer la visibilité et l’image de la société, j’ai défini une identité visuelle
+                            claire. J’ai opté pour une palette sobre composée de noir, de gris foncé et de bleu foncé,
+                            afin de transmettre une image à la fois sérieuse et moderne.<br>
+                            <strong>Outil : Illustrator</strong>
+                        </p>
+                        <button class="btn-lightbox" data-type="image" data-src="IMAGES/LOGOS/MOCKUP_CARTE.webp">Voir la
+                            réalisation</button>
+                    </div>
+                </div>
+            </div>
+
+            <!--Logo Tap Rack Shooting / Disposition à droite-->
+            <div class="projet reverse">
+                <div class="projet-image">
+                    <img src="IMAGES/LOGOS/logo-trs.webp" alt="Site vitrine">
+                </div>
+                <div class="projet-contenu">
+                    <div class="contenu-box">
+                        <h3>Tap Rack Shooting :</h3>
+                        <h4>Association de la FFTir</h4>
+                        <p>Après avoir analysé la première version du logo que j’avais conçue, j’ai constaté la présence
+                            de détails répétitifs et d’éléments peu lisibles. Afin d’éviter toute confusion et de
+                            renforcer le professionnalisme de l’identité visuelle, j’ai retravaillé le logo en mettant
+                            en avant uniquement les éléments essentiels.<br>
+                            <strong>Outil : Illustrator</strong>
+                        </p>
+                        <button class="btn-lightbox" data-type="image" data-src="IMAGES/LOGOS/logo-trs.webp">Voir la
+                            réalisation</button>
+                    </div>
+                </div>
+            </div>
+
+            <!--Logo Caripropreté / Disposition à gauche-->
+            <div class="projet">
+                <div class="projet-image">
+                    <img src="IMAGES/LOGOS/cover_caripropreté_2.webp" alt="Flyer communication">
+                </div>
+                <div class="projet-contenu">
+                    <div class="contenu-box">
+                        <h3>CariPropreté :</h3>
+                        <h4>Société de nettoyage</h4>
+                        <p>Anciennement appelé CariPro’Tech, le nom a été remplacé par CariPropreté, tout en préservant
+                            l’identité visuelle déjà établie. J’ai adapté le logo en respectant les codes graphiques
+                            existants afin de maintenir la continuité visuelle de la société.<br>
+                            <strong>Outil : Illustrator</strong>
+                        </p>
+                        <button class="btn-lightbox" data-type="pdf" data-src="IMAGES/LOGOS/caripro_logo.pdf">Voir la
+                            réalisation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--LIGHTBOX COMMUN-->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close">&times;</span>
+        <div id="lightbox-content"></div>
+    </div>
+
+    <!--SCRIPT GENERAL-->
+    <script>
+        // Gestion des onglets
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.getAttribute('data-category');
+
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(category).classList.add('active');
+            });
+        });
+
+        // Gestion Lightbox
+        const buttons = document.querySelectorAll(".btn-lightbox");
+        buttons.forEach(button => {
+            button.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const type = button.dataset.type;
+                const src = button.dataset.src;
+
+                let content = "";
+                if (type === "image") {
+                    content = `<img src="${src}" alt="Visuel plein écran">`;
+                } else if (type === "video") {
+                    content = `<video src="${src}" controls autoplay></video>`;
+                } else if (type === "pdf") {
+                    content = `<iframe src="${src}" style="width:90vw; height:90vh; border:none;"></iframe>`;
+                } else {
+                    content = `<p>Format non pris en charge.</p>`;
+                }
+
+                document.getElementById("lightbox-content").innerHTML = content;
+                document.getElementById("lightbox").style.display = "flex";
+            });
+        });
+
+        function closeLightbox() {
+            document.getElementById("lightbox").style.display = "none";
+            document.getElementById("lightbox-content").innerHTML = "";
+        }
+
+        // Gestion Modales Texte
+        document.querySelectorAll('.btn-modal').forEach(button => {
+            button.addEventListener('click', () => {
+                const modalId = button.getAttribute('data-modal');
+                document.getElementById(modalId).style.display = 'flex';
+            });
+        });
+
+        document.querySelectorAll('.close-modal').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.closest('.text-modal').style.display = 'none';
+            });
+        });
+
+        window.addEventListener('click', e => {
+            if (e.target.classList.contains('text-modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+
+    <!--Compétences améliorées et acquises-->
+    <section class="section-competences">
+        <h2 class="competences-titre">Compétences améliorées et acquises</h2>
+        <span class="competences-separateur"></span>
+        <div class="competences-grid">
+
+            <!-- Compétence 1 -->
+            <div class="competence-card">
+                <i class="fas fa-paint-brush"></i>
+                <p>Graphisme</p>
+            </div>
+
+            <!-- Compétence 2 -->
+            <div class="competence-card">
+                <i class="fas fa-laptop-code"></i>
+                <p>Web Design</p>
+            </div>
+
+            <!-- Compétence 3 -->
+            <div class="competence-card">
+                <i class="fas fa-comments"></i>
+                <p>Relation Client</p>
+            </div>
+
+            <!-- Compétence 4 -->
+            <div class="competence-card">
+                <i class="fas fa-tools"></i>
+                <p>Maintenance Informatique</p>
+            </div>
+        </div>
+    </section>
+
+    <!--Pied de page-->
+    <footer class="site-footer">
+        <div class="footer-content container d-flex justify-between align-center">
+
+            <!-- Logo + Réseaux -->
+            <div class="footer-brand">
+                <img src="IMAGES/LOGOS/logo-1.webp" alt="Logo WA" class="footer-logo">
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/walter-alexia-243b412a7/" target="_blank"><i
+                            class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/walter_asj/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <div class="footer-menu">
+                <h5>MENU</h5>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#alexia">À propos</a></li>
+                    <li><a href="index.html#competences">Compétences</a></li>
+                    <li><a href="mesprojets.html">Projets</a></li>
+                    <li><a href="formulaire.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Légale -->
+            <div class="footer-legal">
+                <h5>LÉGALE</h5>
+                <ul>
+                    <li><a href="legale.html">Mentions légales</a></li>
+                    <li><a href="legale.html">Politique de confidentialité</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bas de page -->
+        <div class="footer-bottom">
+            <a href="#" class="back-to-top"><i class="fas fa-chevron-up"></i></a>
+            <p>Copyright © 2025 walter-alexia-butmmi.com. <a href="legale.html">Tous droits réservés.</a></p>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
